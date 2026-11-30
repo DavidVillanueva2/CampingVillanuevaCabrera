@@ -11,8 +11,8 @@ out/
 *.suo
 *.rsuser
 
-# Capturas y salidas de las pruebas de interfaz
-Pruebas/*.png
+# Pruebas de interfaz (solo en local)
+Pruebas/
 TestResults/
 
 # Sistema
