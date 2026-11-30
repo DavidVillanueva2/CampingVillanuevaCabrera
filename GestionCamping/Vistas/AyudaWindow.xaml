@@ -1,0 +1,42 @@
+<Window x:Class="GestionCamping.Vistas.AyudaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ayuda"
+        Width="780" Height="560" MinWidth="520" MinHeight="360"
+        ShowInTaskbar="False" ResizeMode="CanResizeWithGrip"
+        Style="{StaticResource EstiloVentana}">
+    <!-- Ayuda no modal: se puede dejar abierta mientras se trabaja (Esc la cierra) -->
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#E2E5DF" BorderThickness="0,1,0,0" Padding="20,10">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource BotonSecundario}" Content="Cerrar" MinWidth="100"
+                        IsCancel="True" Click="BtnCerrar_Click" ToolTip="Cerrar la ayuda (Esc)" />
+                <TextBlock Foreground="{StaticResource BrushTextoSecundario}" FontSize="12" VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Text="Puedes dejar esta ventana abierta mientras trabajas. F1 abre siempre la ayuda de la pantalla en la que estás." />
+            </DockPanel>
+        </Border>
+
+        <!-- Índice de secciones -->
+        <Border x:Name="PanelIndice" DockPanel.Dock="Left" Width="200" Background="White"
+                BorderBrush="#E2E5DF" BorderThickness="0,0,1,0">
+            <DockPanel Margin="10,16">
+                <TextBlock DockPanel.Dock="Top" Text="CONTENIDO" Style="{StaticResource EtiquetaPequena}" Margin="10,0,0,8" />
+                <ListBox x:Name="ListaSecciones" BorderThickness="0" Background="Transparent"
+                         ItemContainerStyle="{StaticResource ElementoLista}"
+                         SelectionChanged="ListaSecciones_SelectionChanged"
+                         AutomationProperties.Name="Secciones de la ayuda">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Titulo}" Padding="4,2" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer x:Name="ScrollContenido" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="PanelContenido" Margin="32,24,32,24" MaxWidth="640" HorizontalAlignment="Left" />
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,241 @@
+<UserControl x:Class="GestionCamping.Vistas.Paginas.ReservasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:GestionCamping.Controles"
+             Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolAVisibilidad" />
+
+        <!-- Insignia de situación: color + icono + texto -->
+        <DataTemplate x:Key="PlantillaSituacion">
+            <Border x:Name="Caja" CornerRadius="10" Padding="8,2" Background="#E3F2FD" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="Ico" Style="{StaticResource Icono}" Text="&#xE787;" FontSize="10"
+                               Foreground="#0D47A1" Margin="0,0,5,0" />
+                    <TextBlock x:Name="Txt" Text="{Binding SituacionTexto}" FontSize="12" FontWeight="SemiBold"
+                               Foreground="#0D47A1" />
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Situacion}" Value="LlegaHoy">
+                    <Setter TargetName="Caja" Property="Background" Value="#FFF4D6" />
+                    <Setter TargetName="Ico" Property="Text" Value="&#xE823;" />
+                    <Setter TargetName="Ico" Property="Foreground" Value="#8A5A00" />
+                    <Setter TargetName="Txt" Property="Foreground" Value="#8A5A00" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Situacion}" Value="SaleHoy">
+                    <Setter TargetName="Caja" Property="Background" Value="#FFF4D6" />
+                    <Setter TargetName="Ico" Property="Text" Value="&#xE823;" />
+                    <Setter TargetName="Ico" Property="Foreground" Value="#8A5A00" />
+                    <Setter TargetName="Txt" Property="Foreground" Value="#8A5A00" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Situacion}" Value="EnCurso">
+                    <Setter TargetName="Caja" Property="Background" Value="#E8F5E9" />
+                    <Setter TargetName="Ico" Property="Text" Value="&#xE80F;" />
+                    <Setter TargetName="Ico" Property="Foreground" Value="#1B5E20" />
+                    <Setter TargetName="Txt" Property="Foreground" Value="#1B5E20" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Situacion}" Value="Finalizada">
+                    <Setter TargetName="Caja" Property="Background" Value="#ECEFF1" />
+                    <Setter TargetName="Ico" Property="Text" Value="&#xE73E;" />
+                    <Setter TargetName="Ico" Property="Foreground" Value="#455A64" />
+                    <Setter TargetName="Txt" Property="Foreground" Value="#455A64" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Situacion}" Value="Cancelada">
+                    <Setter TargetName="Caja" Property="Background" Value="#FDECEA" />
+                    <Setter TargetName="Ico" Property="Text" Value="&#xE711;" />
+                    <Setter TargetName="Ico" Property="Foreground" Value="#B71C1C" />
+                    <Setter TargetName="Txt" Property="Foreground" Value="#B71C1C" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Botón de acción pequeño dentro de la tabla -->
+        <Style x:Key="BotonFila" TargetType="Button" BasedOn="{StaticResource BotonSecundario}">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="28,20,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <DockPanel Margin="0,0,0,16">
+            <!-- El texto dice lo que pasa de verdad: se va a Alojamientos para elegir uno libre -->
+            <Button x:Name="BtnNueva" DockPanel.Dock="Right" Style="{StaticResource BotonPrimario}" VerticalAlignment="Center"
+                    Click="BtnNueva_Click"
+                    ToolTip="Ir a Alojamientos para elegir uno libre en las fechas de la estancia y reservarlo (Ctrl+N)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icono}" Text="&#xE721;" Margin="0,0,8,0" />
+                    <TextBlock Text="Buscar alojamiento y reservar" />
+                </StackPanel>
+            </Button>
+            <StackPanel>
+                <TextBlock Text="Reservas" Style="{StaticResource Titulo}" />
+                <TextBlock x:Name="TxtResumenDia" Style="{StaticResource Subtitulo}" FontSize="14" Margin="0,2,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Filtros -->
+        <Border Grid.Row="1" Style="{StaticResource Tarjeta}" Padding="20,14" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="260" />
+                </Grid.ColumnDefinitions>
+                <Grid>
+                    <TextBox x:Name="TxtBuscar" Style="{StaticResource CampoTexto}" Padding="34,0,10,0"
+                             TextChanged="Filtro_Changed" AutomationProperties.Name="Buscar reservas"
+                             ToolTip="Busca por nombre del cliente, teléfono, número de reserva o alojamiento (Ctrl+F)" />
+                    <TextBlock Style="{StaticResource Icono}" Text="&#xE721;" HorizontalAlignment="Left" Margin="12,0,0,0"
+                               Foreground="{StaticResource BrushTextoSecundario}" IsHitTestVisible="False" />
+                    <TextBlock x:Name="MarcaAgua" Text="Buscar por cliente, teléfono, nº de reserva o alojamiento…"
+                               Foreground="#9AA096" Margin="36,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+                </Grid>
+                <ComboBox x:Name="CmbVista" Grid.Column="2" SelectionChanged="Filtro_Changed"
+                          ToolTip="Qué reservas mostrar" />
+            </Grid>
+        </Border>
+
+        <!-- Tabla de reservas -->
+        <Border Grid.Row="2" Style="{StaticResource Tarjeta}" Padding="8,8,8,0">
+            <Grid>
+                <DockPanel>
+                    <TextBlock x:Name="TxtNumResultados" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="12,6,0,6" />
+                    <DataGrid x:Name="Tabla" MouseDoubleClick="Tabla_MouseDoubleClick" PreviewKeyDown="Tabla_PreviewKeyDown"
+                              AutomationProperties.Name="Listado de reservas">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Situación" SortMemberPath="Entrada" Width="112">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PlantillaSituacion}"
+                                                        Focusable="False" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Nº" Binding="{Binding Numero}" SortMemberPath="Id" Width="66" />
+                            <DataGridTemplateColumn Header="Cliente" SortMemberPath="Cliente" Width="*" MinWidth="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Cliente}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Telefono}" FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Alojamiento" SortMemberPath="CodigoAlojamiento" Width="*" MinWidth="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding NombreAlojamiento}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock FontSize="12" Foreground="{StaticResource BrushTextoSecundario}">
+                                                <Run Text="{Binding CodigoAlojamiento, Mode=OneWay}" /> · <Run Text="{Binding TipoAlojamiento, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Estancia" SortMemberPath="Entrada" Width="196">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock>
+                                                <Run Text="{Binding EntradaTexto, Mode=OneWay}" /> → <Run Text="{Binding SalidaTexto, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding EstanciaDetalle}" FontSize="12"
+                                                       Foreground="{StaticResource BrushTextoSecundario}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Personas" SortMemberPath="Ocupantes" Width="96">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" ToolTip="{Binding OcupantesTooltip}" Background="Transparent">
+                                            <TextBlock Style="{StaticResource Icono}" Text="&#xE716;" FontSize="12" Margin="0,0,6,0"
+                                                       Foreground="{StaticResource BrushTextoSecundario}" />
+                                            <TextBlock Text="{Binding OcupantesTexto}" />
+                                            <TextBlock Style="{StaticResource Icono}" Text="&#xE946;" FontSize="12" Margin="6,0,0,0"
+                                                       Foreground="{StaticResource BrushAviso}"
+                                                       Visibility="{Binding TieneSolicitudes, Converter={StaticResource BoolAVisibilidad}}"
+                                                       ToolTip="{Binding SolicitudesTexto}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Importe" SortMemberPath="Importe" Width="118">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ImporteTexto}" FontWeight="SemiBold" />
+                                            <TextBlock x:Name="Pago" Text="{Binding PagoTexto}" FontSize="12" Foreground="{StaticResource BrushAviso}" />
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding SenalPagada}" Value="True">
+                                                <Setter TargetName="Pago" Property="Foreground" Value="{StaticResource BrushPrimarioOscuro}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <!-- Acciones del boceto 6: Editar / Cancelar -->
+                            <DataGridTemplateColumn Header="Acciones" Width="196" CanUserSort="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Style="{StaticResource BotonFila}" Click="BtnEditar_Click" AutomationProperties.Name="Editar reserva"
+                                                    Visibility="{Binding PuedeEditar, Converter={StaticResource BoolAVisibilidad}}"
+                                                    ToolTip="Modificar los datos de la reserva (Intro o doble clic)">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource Icono}" Text="&#xE70F;" FontSize="12" Margin="0,0,6,0" />
+                                                    <TextBlock Text="Editar" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource BotonFila}" Click="BtnCancelar_Click" AutomationProperties.Name="Cancelar reserva" Foreground="{StaticResource BrushError}"
+                                                    Visibility="{Binding PuedeCancelar, Converter={StaticResource BoolAVisibilidad}}"
+                                                    ToolTip="Cancelar la reserva (Supr). Se pedirá confirmación">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource Icono}" Text="&#xE711;" FontSize="12" Margin="0,0,6,0" />
+                                                    <TextBlock Text="Cancelar" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource BotonFila}" Click="BtnRecuperar_Click" AutomationProperties.Name="Recuperar reserva"
+                                                    Visibility="{Binding PuedeRecuperar, Converter={StaticResource BoolAVisibilidad}}"
+                                                    ToolTip="Volver a confirmar esta reserva cancelada, si el alojamiento sigue libre">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource Icono}" Text="&#xE7A7;" FontSize="12" Margin="0,0,6,0" />
+                                                    <TextBlock Text="Recuperar" />
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+
+                <!-- Estado vacío -->
+                <StackPanel x:Name="PanelVacio" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Icono}" Text="&#xE787;" FontSize="36" Foreground="{StaticResource BrushBorde}" />
+                    <TextBlock x:Name="TxtVacio" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4" />
+                    <TextBlock Style="{StaticResource Subtitulo}" HorizontalAlignment="Center"
+                               Text="Cambia la búsqueda o el filtro, o busca un alojamiento para crear una reserva nueva." />
+                </StackPanel>
+
+                <!-- Aviso con opción de deshacer: el mismo control que en el resto de secciones -->
+                <ctl:AvisoDeshacer x:Name="Aviso" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

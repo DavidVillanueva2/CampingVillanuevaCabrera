@@ -1,0 +1,26 @@
+<UserControl x:Class="GestionCamping.Controles.Avatar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Sin tamaño fijo aquí: cada uso indica Width/Height (dentro de plantillas no se podría cambiar) -->
+    <Grid>
+        <!-- Fondo del círculo -->
+        <Ellipse x:Name="Fondo" Fill="{StaticResource BrushPrimarioClaro}" />
+
+        <!-- Icono genérico de persona (cuando aún no se sabe quién accede) -->
+        <Viewbox x:Name="IconoGenerico" Margin="24">
+            <TextBlock Style="{StaticResource Icono}" Text="&#xE77B;"
+                       Foreground="{StaticResource BrushPrimario}" />
+        </Viewbox>
+
+        <!-- Iniciales (usuario sin foto) -->
+        <Viewbox x:Name="Iniciales" Margin="22" Visibility="Collapsed">
+            <TextBlock x:Name="TxtIniciales" FontWeight="SemiBold" Foreground="White" />
+        </Viewbox>
+
+        <!-- Foto de perfil -->
+        <Ellipse x:Name="Foto" Visibility="Collapsed" />
+
+        <!-- Aro exterior -->
+        <Ellipse x:Name="Aro" Stroke="{StaticResource BrushPrimario}" StrokeThickness="3" />
+    </Grid>
+</UserControl>

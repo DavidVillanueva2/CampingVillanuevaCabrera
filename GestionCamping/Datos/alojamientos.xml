@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos de prueba: parcelas y bungalows del camping.
+     Precios en euros por noche (baja / media / alta).
+     estado: Operativo | EnReparacion | PendienteLimpieza
+     foto: fichero dentro de Recursos/Alojamientos (si no existe, se muestra una ilustración). -->
+<alojamientos>
+
+  <!-- ===================== PARCELAS ===================== -->
+  <alojamiento codigo="P-01" nombre="Parcela Los Robles" tipo="Parcela" categoria="Pequeña"
+               superficie="60" capacidad="2" precioBaja="18" precioMedia="24" precioAlta="32"
+               zona="Zona del río" estado="Operativo">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Zona de sombra</servicio>
+    <servicio>Delimitada por setos</servicio>
+    <descripcion>Parcela recogida junto al río, bajo robles centenarios. Ideal para parejas con tienda de campaña que buscan tranquilidad.</descripcion>
+    <foto>p01-1.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="P-02" nombre="Parcela El Olivo" tipo="Parcela" categoria="Mediana"
+               superficie="80" capacidad="4" precioBaja="22" precioMedia="28" precioAlta="38"
+               zona="Junto a la piscina" estado="Operativo">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Admite mascotas</servicio>
+    <servicio>Wi-Fi</servicio>
+    <descripcion>Parcela soleada a pocos pasos de la piscina. Espacio para tienda familiar o caravana pequeña con avance.</descripcion>
+    <foto>p02-1.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="P-03" nombre="Parcela La Encina" tipo="Parcela" categoria="Mediana"
+               superficie="80" capacidad="4" precioBaja="22" precioMedia="28" precioAlta="38"
+               zona="Junto a los aseos" estado="Operativo">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Desagüe</servicio>
+    <servicio>Zona de sombra</servicio>
+    <servicio>Admite mascotas</servicio>
+    <descripcion>Parcela con sombra natural y acceso directo al bloque de aseos y fregaderos. Muy práctica para familias con niños pequeños.</descripcion>
+    <foto>p03-1.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="P-04" nombre="Parcela Mirador" tipo="Parcela" categoria="Grande"
+               superficie="100" capacidad="6" precioBaja="26" precioMedia="34" precioAlta="45"
+               zona="Zona del río" estado="Operativo">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Desagüe</servicio>
+    <servicio>Zona de sombra</servicio>
+    <servicio>Delimitada por setos</servicio>
+    <servicio>Wi-Fi</servicio>
+    <descripcion>Amplia parcela elevada con vistas al río. Admite caravana grande más tienda auxiliar.</descripcion>
+    <foto>p04-1.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="P-05" nombre="Parcela Deluxe El Pinar" tipo="Parcela" categoria="Deluxe"
+               superficie="120" capacidad="6" precioBaja="35" precioMedia="45" precioAlta="60"
+               estanciaMinima="2" zona="Junto a la piscina" estado="Operativo">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Desagüe</servicio>
+    <servicio>Baño privado</servicio>
+    <servicio>Barbacoa</servicio>
+    <servicio>Zona de sombra</servicio>
+    <servicio>Wi-Fi</servicio>
+    <descripcion>Nuestra parcela más completa: baño privado, barbacoa y mesa de picnic, en el pinar junto a la piscina.</descripcion>
+    <foto>p05-1.jpg</foto>
+    <foto>p05-2.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="P-06" nombre="Parcela Autocaravana Norte" tipo="Parcela" categoria="Autocaravana"
+               superficie="90" capacidad="4" precioBaja="28" precioMedia="35" precioAlta="48"
+               zona="Cerca de la entrada" estado="EnReparacion">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Vaciado de aguas grises</servicio>
+    <servicio>Admite mascotas</servicio>
+    <descripcion>Parcela asfaltada para autocaravanas con acceso directo desde la entrada. Actualmente se está reparando la toma eléctrica.</descripcion>
+    <foto>p06-1.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="P-07" nombre="Parcela Autocaravana Sur" tipo="Parcela" categoria="Autocaravana"
+               superficie="90" capacidad="4" precioBaja="28" precioMedia="35" precioAlta="48"
+               zona="Cerca de la entrada" estado="Operativo">
+    <servicio>Electricidad</servicio>
+    <servicio>Toma de agua</servicio>
+    <servicio>Desagüe</servicio>
+    <servicio>Wi-Fi</servicio>
+    <servicio>Accesible</servicio>
+    <descripcion>Parcela llana y asfaltada para autocaravanas, con acceso adaptado y servicios a nivel del suelo.</descripcion>
+    <foto>p07-1.jpg</foto>
+  </alojamiento>
+
+  <!-- ===================== BUNGALOWS ===================== -->
+  <alojamiento codigo="B-01" nombre="Bungalow Brezo" tipo="Bungalow" categoria="Estándar"
+               superficie="25" capacidad="2" habitaciones="1" banos="1"
+               precioBaja="55" precioMedia="75" precioAlta="110" estanciaMinima="2"
+               zona="Zona del río" estado="Operativo">
+    <servicio>Wi-Fi</servicio>
+    <servicio>Aire acondicionado</servicio>
+    <servicio>Menaje completo</servicio>
+    <servicio>Microondas</servicio>
+    <servicio>Ropa de cama y toallas</servicio>
+    <servicio>Terraza</servicio>
+    <descripcion>Cabaña de madera para dos personas con terraza orientada al río. Cama de matrimonio y cocina americana.</descripcion>
+    <foto>b01-1.jpg</foto>
+    <foto>b01-2.jpg</foto>
+    <foto>b01-3.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="B-02" nombre="Bungalow Romero" tipo="Bungalow" categoria="Familiar"
+               superficie="35" capacidad="5" habitaciones="2" banos="1"
+               precioBaja="75" precioMedia="95" precioAlta="140" estanciaMinima="3"
+               zona="Junto a la piscina" estado="Operativo">
+    <servicio>Wi-Fi</servicio>
+    <servicio>Aire acondicionado</servicio>
+    <servicio>Menaje completo</servicio>
+    <servicio>Microondas</servicio>
+    <servicio>Ropa de cama y toallas</servicio>
+    <servicio>Cuna disponible</servicio>
+    <servicio>Terraza</servicio>
+    <servicio>Barbacoa</servicio>
+    <descripcion>Bungalow familiar junto a la piscina: habitación de matrimonio, habitación con literas y sofá cama en el salón.</descripcion>
+    <foto>b02-1.jpg</foto>
+    <foto>b02-2.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="B-03" nombre="Bungalow Lavanda" tipo="Bungalow" categoria="Familiar"
+               superficie="35" capacidad="5" habitaciones="2" banos="1"
+               precioBaja="75" precioMedia="95" precioAlta="140"
+               zona="Junto al bar-restaurante" estado="PendienteLimpieza">
+    <servicio>Wi-Fi</servicio>
+    <servicio>Calefacción</servicio>
+    <servicio>Menaje completo</servicio>
+    <servicio>Microondas</servicio>
+    <servicio>Ropa de cama y toallas</servicio>
+    <servicio>Admite mascotas</servicio>
+    <descripcion>Bungalow familiar con calefacción, perfecto para estancias en temporada baja. Admite mascotas pequeñas.</descripcion>
+    <foto>b03-1.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="B-04" nombre="Bungalow Premium Tomillo" tipo="Bungalow" categoria="Premium"
+               superficie="50" capacidad="6" habitaciones="3" banos="2"
+               precioBaja="95" precioMedia="125" precioAlta="180" estanciaMinima="3"
+               zona="Zona del río" estado="Operativo">
+    <servicio>Wi-Fi</servicio>
+    <servicio>Aire acondicionado</servicio>
+    <servicio>Calefacción</servicio>
+    <servicio>Lavavajillas</servicio>
+    <servicio>Menaje completo</servicio>
+    <servicio>Microondas</servicio>
+    <servicio>Ropa de cama y toallas</servicio>
+    <servicio>Terraza</servicio>
+    <servicio>Barbacoa</servicio>
+    <servicio>Zona de sombra</servicio>
+    <descripcion>El alojamiento más amplio del camping: tres habitaciones, dos baños y gran terraza cubierta con vistas al río.</descripcion>
+    <foto>b04-1.jpg</foto>
+    <foto>b04-2.jpg</foto>
+  </alojamiento>
+
+  <alojamiento codigo="B-05" nombre="Bungalow Adaptado Jara" tipo="Bungalow" categoria="Adaptado"
+               superficie="40" capacidad="4" habitaciones="2" banos="1"
+               precioBaja="70" precioMedia="90" precioAlta="130"
+               zona="Cerca de la entrada" estado="Operativo">
+    <servicio>Accesible</servicio>
+    <servicio>Baño adaptado</servicio>
+    <servicio>Wi-Fi</servicio>
+    <servicio>Aire acondicionado</servicio>
+    <servicio>Menaje completo</servicio>
+    <servicio>Microondas</servicio>
+    <servicio>Ropa de cama y toallas</servicio>
+    <descripcion>Bungalow sin escalones, con rampa de acceso, puertas anchas y baño adaptado para personas con movilidad reducida.</descripcion>
+    <foto>b05-1.jpg</foto>
+  </alojamiento>
+
+</alojamientos>

@@ -1,0 +1,174 @@
+<Window x:Class="GestionCamping.Vistas.ResenasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:GestionCamping.Controles"
+        Title="Reseñas"
+        Width="960" Height="760" MinWidth="780" MinHeight="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Style="{StaticResource EstiloVentana}">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolAVisibilidad" />
+        <SolidColorBrush x:Key="BrushEstrella" Color="#F9A825" />
+
+        <!-- Barra de la distribución de puntuaciones (pulsable para filtrar) -->
+        <Style x:Key="BarraPuntuacion" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Borde" Background="Transparent" CornerRadius="6" Padding="6,4" BorderThickness="1.5"
+                                BorderBrush="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Borde" Property="Background" Value="#F5F8F3" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Borde" Property="BorderBrush" Value="{StaticResource BrushPrimarioOscuro}" />
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Activa">
+                                <Setter TargetName="Borde" Property="Background" Value="{StaticResource BrushPrimarioClaro}" />
+                                <Setter TargetName="Borde" Property="BorderBrush" Value="{StaticResource BrushPrimario}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Barra inferior -->
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#E2E5DF" BorderThickness="0,1,0,0" Padding="28,14">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource BotonSecundario}" Content="Cerrar" MinWidth="110"
+                        IsCancel="True" Click="BtnCerrar_Click" ToolTip="Cerrar (Esc)" />
+                <Button Style="{StaticResource BotonPrimario}" x:Name="BtnRegistrar" HorizontalAlignment="Left" Click="BtnNueva_Click"
+                        ToolTip="Registrar la opinión que ha dado un cliente sobre este alojamiento (Ctrl+N)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icono}" Text="&#xE710;" Margin="0,0,8,0" />
+                        <TextBlock Text="Registrar reseña" />
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <!-- Resumen de valoraciones (izquierda, como en el boceto 8) -->
+        <Border DockPanel.Dock="Left" Width="300" Background="White" BorderBrush="#E2E5DF" BorderThickness="0,0,1,0">
+            <StackPanel Margin="28,24">
+                <TextBlock Text="Reseñas" Style="{StaticResource Titulo}" />
+                <TextBlock x:Name="TxtAlojamiento" Style="{StaticResource Subtitulo}" TextWrapping="Wrap" Margin="0,2,0,0" />
+
+                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                    <TextBlock x:Name="TxtMedia" FontSize="56" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center" Margin="14,0,0,0">
+                        <TextBlock x:Name="TxtEstrellasMedia" FontFamily="{StaticResource FuenteIconos}" FontSize="18"
+                                   Foreground="{StaticResource BrushEstrella}" />
+                        <TextBlock x:Name="TxtNumResenas" Foreground="{StaticResource BrushTextoSecundario}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Text="Pulsa una puntuación para ver solo esas reseñas." Style="{StaticResource Subtitulo}" FontSize="12"
+                           TextWrapping="Wrap" Margin="0,20,0,6" />
+                <ItemsControl x:Name="ListaDistribucion" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource BarraPuntuacion}" Click="Distribucion_Click" Tag="{Binding Estado}"
+                                    ToolTip="{Binding Ayuda}" AutomationProperties.Name="{Binding Ayuda}" Margin="0,0,0,2">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="18" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="30" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Puntos}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" FontFamily="{StaticResource FuenteIconos}" Text="&#xE735;" FontSize="11"
+                                               Foreground="{StaticResource BrushEstrella}" VerticalAlignment="Center" />
+                                    <Grid Grid.Column="2" Height="8" VerticalAlignment="Center">
+                                        <Border Background="#E6EAE3" CornerRadius="4" />
+                                        <Border Background="{StaticResource BrushEstrella}" CornerRadius="4" RenderTransformOrigin="0,0.5">
+                                            <Border.RenderTransform>
+                                                <ScaleTransform ScaleX="{Binding Proporcion}" />
+                                            </Border.RenderTransform>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Grid.Column="3" Text="{Binding Cantidad}" HorizontalAlignment="Right"
+                                               Foreground="{StaticResource BrushTextoSecundario}" VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button x:Name="BtnVerTodas" Style="{StaticResource BotonEnlace}" Content="Ver todas las reseñas" Margin="6,8,0,0"
+                        HorizontalAlignment="Left" Click="BtnVerTodas_Click" Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+
+        <!-- Lista de reseñas -->
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="28,24,28,12">
+                <ComboBox x:Name="CmbOrden" DockPanel.Dock="Right" Width="190" Height="34" SelectionChanged="CmbOrden_SelectionChanged"
+                          ToolTip="Ordenar las reseñas" AutomationProperties.Name="Ordenar reseñas" />
+                <TextBlock x:Name="TxtFiltro" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="15" />
+            </DockPanel>
+            <Grid>
+                <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="Lista" Margin="28,0,28,20" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Tarjeta}" Padding="18,14" Margin="0,0,0,12">
+                                    <DockPanel>
+                                        <!-- Foto adjunta (opcional) -->
+                                        <Border DockPanel.Dock="Right" Width="86" Height="86" CornerRadius="8" Margin="14,0,0,0"
+                                                VerticalAlignment="Top" BorderBrush="#E2E5DF" BorderThickness="1"
+                                                Visibility="{Binding TieneFoto, Converter={StaticResource BoolAVisibilidad}}"
+                                                ToolTip="Foto adjuntada por el cliente">
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill" />
+                                            </Border.Background>
+                                        </Border>
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource BotonIcono}" Content="&#xE74D;"
+                                                        Foreground="{StaticResource BrushError}" Width="32" Height="32" FontSize="13"
+                                                        Click="BtnEliminar_Click" VerticalAlignment="Top"
+                                                        AutomationProperties.Name="Eliminar reseña"
+                                                        ToolTip="Eliminar esta reseña (por ejemplo, si es ofensiva o está duplicada)" />
+                                                <ctl:Avatar Width="40" Height="40" GrosorAro="2" TextoIniciales="{Binding Iniciales}" />
+                                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Autor}" FontWeight="SemiBold" />
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding Estrellas}" FontFamily="{StaticResource FuenteIconos}" FontSize="12"
+                                                                   Foreground="{StaticResource BrushEstrella}" VerticalAlignment="Center"
+                                                                   ToolTip="{Binding PuntuacionTexto}" />
+                                                        <TextBlock Text="{Binding FechaTexto}" FontSize="12" Margin="10,0,0,0"
+                                                                   Foreground="{StaticResource BrushTextoSecundario}" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Comentario}" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <StackPanel x:Name="PanelVacio" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Icono}" Text="&#xE734;" FontSize="40" HorizontalAlignment="Center"
+                               Foreground="{StaticResource BrushBorde}" />
+                    <TextBlock x:Name="TxtVacio" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4" />
+                    <TextBlock Style="{StaticResource Subtitulo}" TextAlignment="Center" TextWrapping="Wrap"
+                               Text="Cuando un cliente dé su opinión al terminar la estancia, regístrala con «Registrar reseña»." />
+                </StackPanel>
+
+                <ctl:AvisoDeshacer x:Name="Aviso" />
+            </Grid>
+        </DockPanel>
+    </DockPanel>
+</Window>

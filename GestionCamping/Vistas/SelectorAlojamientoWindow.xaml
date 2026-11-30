@@ -1,0 +1,66 @@
+<Window x:Class="GestionCamping.Vistas.SelectorAlojamientoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cambiar alojamiento"
+        Width="620" Height="600" MinWidth="480" MinHeight="380"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Style="{StaticResource EstiloVentana}">
+    <!-- Alojamientos libres en las fechas de la reserva y con capacidad suficiente -->
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#E2E5DF" BorderThickness="0,1,0,0" Padding="24,14">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource BotonSecundario}" Content="Cancelar" MinWidth="110" Margin="0,0,10,0"
+                        IsCancel="True" ToolTip="Mantener el alojamiento actual (Esc)" />
+                <Button x:Name="BtnElegir" AutomationProperties.Name="Elegir este alojamiento" Style="{StaticResource BotonPrimario}" MinWidth="170" IsDefault="True"
+                        Click="BtnElegir_Click" IsEnabled="False" ToolTipService.ShowOnDisabled="True"
+                        ToolTip="Mover la reserva al alojamiento seleccionado (Intro o doble clic)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icono}" Text="&#xE8AB;" Margin="0,0,8,0" />
+                        <TextBlock Text="Elegir este alojamiento" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <StackPanel DockPanel.Dock="Top" Margin="24,20,24,12">
+            <TextBlock Text="Cambiar alojamiento" Style="{StaticResource Titulo}" FontSize="20" />
+            <TextBlock x:Name="TxtSubtitulo" Style="{StaticResource Subtitulo}" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Grid Margin="16,0,16,12">
+            <ListBox x:Name="Lista" BorderThickness="0" Background="Transparent"
+                     ItemContainerStyle="{StaticResource ElementoLista}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectionChanged="Lista_SelectionChanged" MouseDoubleClick="Lista_MouseDoubleClick"
+                     AutomationProperties.Name="Alojamientos libres">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="4,6">
+                            <StackPanel DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding PrecioPrincipal}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding PrecioSecundario}" FontSize="11" HorizontalAlignment="Right"
+                                           Foreground="{StaticResource BrushTextoSecundario}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" TextTrimming="CharacterEllipsis">
+                                    <Run Text="{Binding Codigo, Mode=OneWay}" /> · <Run Text="{Binding TipoCategoria, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock Text="{Binding ResumenCorto}" FontSize="12" Foreground="{StaticResource BrushTextoSecundario}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel x:Name="PanelVacio" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource Icono}" Text="&#xE721;" FontSize="36" Foreground="{StaticResource BrushBorde}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="No hay otro alojamiento libre" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4" />
+                <TextBlock Style="{StaticResource Subtitulo}" TextAlignment="Center" TextWrapping="Wrap"
+                           Text="Ninguno tiene sitio para tantas personas en esas fechas. Prueba a cambiar las fechas o el número de personas." />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

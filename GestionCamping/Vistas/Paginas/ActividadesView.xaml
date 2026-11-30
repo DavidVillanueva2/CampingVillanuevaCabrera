@@ -1,0 +1,310 @@
+<UserControl x:Class="GestionCamping.Vistas.Paginas.ActividadesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:GestionCamping.Controles"
+             Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolAVisibilidad" />
+
+        <!-- Barra de ocupación de plazas -->
+        <DataTemplate x:Key="PlantillaPlazas">
+            <Grid Height="6">
+                <Border Background="#E6EAE3" CornerRadius="3" />
+                <Border x:Name="Relleno" Background="{StaticResource BrushPrimario}" CornerRadius="3" RenderTransformOrigin="0,0.5">
+                    <Border.RenderTransform>
+                        <ScaleTransform ScaleX="{Binding Ocupacion}" />
+                    </Border.RenderTransform>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding BajoMinimo}" Value="True">
+                    <Setter TargetName="Relleno" Property="Background" Value="#F9A825" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Completa}" Value="True">
+                    <Setter TargetName="Relleno" Property="Background" Value="#C62828" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Elemento de la lista (como la tarjeta del boceto 7: nombre + precio) -->
+        <DataTemplate x:Key="PlantillaActividad">
+            <StackPanel>
+                <DockPanel>
+                    <Border DockPanel.Dock="Right" Style="{StaticResource Chip}" Margin="8,0,0,0" VerticalAlignment="Top"
+                            x:Name="ChipPrecio">
+                        <TextBlock Text="{Binding PrecioTexto}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushPrimarioOscuro}" />
+                    </Border>
+                    <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <TextBlock FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0">
+                    <Run Text="{Binding HorarioTexto, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" TextTrimming="CharacterEllipsis">
+                    <Run Text="{Binding DestinatariosTexto, Mode=OneWay}" /> · <Run Text="{Binding Area, Mode=OneWay}" />
+                </TextBlock>
+                <DockPanel Margin="0,8,0,0">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding PlazasTexto}" FontSize="11" Margin="10,0,0,0"
+                               Foreground="{StaticResource BrushTextoSecundario}" VerticalAlignment="Center" />
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PlantillaPlazas}" Focusable="False"
+                                    VerticalAlignment="Center" />
+                </DockPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                            Visibility="{Binding SinMonitor, Converter={StaticResource BoolAVisibilidad}}">
+                    <TextBlock Style="{StaticResource Icono}" Text="&#xE7BA;" FontSize="11" Foreground="#8A5A00" Margin="0,0,5,0" />
+                    <TextBlock Text="Sin monitor asignado" FontSize="12" FontWeight="SemiBold" Foreground="#8A5A00" />
+                </StackPanel>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding EsGratuita}" Value="False">
+                    <Setter TargetName="ChipPrecio" Property="Background" Value="#FFF4D6" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Margin="28,20,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <DockPanel Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Style="{StaticResource BotonPrimario}" VerticalAlignment="Center"
+                    x:Name="BtnNueva" Click="BtnNueva_Click" ToolTip="Dar de alta una actividad nueva (Ctrl+N)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icono}" Text="&#xE710;" Margin="0,0,8,0" />
+                    <TextBlock Text="Nueva actividad" />
+                </StackPanel>
+            </Button>
+            <StackPanel>
+                <TextBlock Text="Actividades" Style="{StaticResource Titulo}" />
+                <TextBlock x:Name="TxtResumen" Style="{StaticResource Subtitulo}" FontSize="14" Margin="0,2,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" MinWidth="300" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="3*" MinWidth="360" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Divisor: el gestor puede repartir el ancho entre la lista y la ficha -->
+            <GridSplitter Grid.Column="1" Style="{StaticResource Divisor}" />
+
+            <!-- Lista -->
+            <Border Style="{StaticResource Tarjeta}" Padding="12,14">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBox x:Name="TxtBuscar" Style="{StaticResource CampoTexto}" Padding="34,0,10,0"
+                                 TextChanged="Filtro_Changed" AutomationProperties.Name="Buscar actividades"
+                                 ToolTip="Busca por nombre, área, monitor o descripción (Ctrl+F)" />
+                        <TextBlock Style="{StaticResource Icono}" Text="&#xE721;" HorizontalAlignment="Left" Margin="12,0,0,0"
+                                   Foreground="{StaticResource BrushTextoSecundario}" IsHitTestVisible="False" />
+                        <TextBlock x:Name="MarcaAgua" Text="Buscar por nombre, área o monitor…"
+                                   Foreground="#9AA096" Margin="36,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+                    </Grid>
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="CmbDestinatarios" SelectionChanged="Filtro_Changed" Height="36"
+                                  ToolTip="Filtrar por destinatarios" AutomationProperties.Name="Destinatarios" />
+                        <ComboBox x:Name="CmbPeriodo" Grid.Column="2" SelectionChanged="Filtro_Changed" Height="36"
+                                  ToolTip="Filtrar por fechas de celebración" AutomationProperties.Name="Periodo" />
+                    </Grid>
+                    <TextBlock x:Name="TxtNumResultados" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="8,0,0,10" />
+                    <Grid>
+                        <ListBox x:Name="Lista" BorderThickness="0" Background="Transparent"
+                                 ItemTemplate="{StaticResource PlantillaActividad}"
+                                 ItemContainerStyle="{StaticResource ElementoLista}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="Lista_SelectionChanged" PreviewKeyDown="Lista_PreviewKeyDown"
+                                 MouseDoubleClick="Lista_MouseDoubleClick"
+                                 AutomationProperties.Name="Lista de actividades" />
+                        <StackPanel x:Name="PanelVacio" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20"
+                                    Visibility="Collapsed">
+                            <TextBlock Style="{StaticResource Icono}" Text="&#xE7C1;" FontSize="36" HorizontalAlignment="Center"
+                                       Foreground="{StaticResource BrushBorde}" />
+                            <TextBlock x:Name="TxtVacio" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4"
+                                       TextWrapping="Wrap" TextAlignment="Center" />
+                            <TextBlock Style="{StaticResource Subtitulo}" TextAlignment="Center" TextWrapping="Wrap"
+                                       Text="Cambia la búsqueda o los filtros, o crea una actividad nueva." />
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <!-- Ficha de la actividad -->
+            <Border Grid.Column="2" Style="{StaticResource Tarjeta}">
+                <Grid>
+                    <TextBlock x:Name="TxtSinSeleccion" Style="{StaticResource Subtitulo}" FontSize="14"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Text="Selecciona una actividad de la lista para ver su ficha." />
+
+                    <DockPanel x:Name="PanelFicha" Visibility="Collapsed">
+                        <Border DockPanel.Dock="Bottom" BorderBrush="#E2E5DF" BorderThickness="0,1,0,0" Padding="24,14">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource BotonSecundario}" Margin="0,0,10,0" Click="BtnEliminar_Click"
+                                        Foreground="{StaticResource BrushError}" AutomationProperties.Name="Eliminar actividad"
+                                        ToolTip="Eliminar la actividad (Supr). Se pedirá confirmación">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE74D;" Margin="0,0,8,0" />
+                                        <TextBlock Text="Eliminar" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource BotonPrimario}" MinWidth="140" Click="BtnEditar_Click"
+                                        AutomationProperties.Name="Editar actividad"
+                                        ToolTip="Modificar la actividad (Intro o doble clic en la lista)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE70F;" Margin="0,0,8,0" />
+                                        <TextBlock Text="Editar" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <ScrollViewer x:Name="ScrollFicha" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="28,24">
+                                <!-- Cabecera: nombre + precio (boceto 7) -->
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Margin="16,0,0,0">
+                                        <TextBlock Text="{Binding PrecioTexto}" FontSize="22" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Right" Foreground="{StaticResource BrushPrimarioOscuro}" />
+                                        <TextBlock Text="por participante" FontSize="12" HorizontalAlignment="Right"
+                                                   Foreground="{StaticResource BrushTextoSecundario}" x:Name="TxtPorParticipante" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Nombre}" Style="{StaticResource Titulo}" TextWrapping="Wrap" />
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <Border Style="{StaticResource Chip}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource Icono}" Text="{Binding DestinatariosIcono}" FontSize="11"
+                                                               Foreground="{StaticResource BrushPrimarioOscuro}" Margin="0,0,6,0" />
+                                                    <TextBlock Text="{Binding DestinatariosTexto}" FontSize="12" FontWeight="SemiBold"
+                                                               Foreground="{StaticResource BrushPrimarioOscuro}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Style="{StaticResource Chip}" Background="#E3F2FD">
+                                                <TextBlock Text="{Binding EstadoTexto}" FontSize="12" FontWeight="SemiBold" Foreground="#0D47A1" />
+                                            </Border>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <!-- Descripción -->
+                                <TextBlock Text="Descripción" Style="{StaticResource TituloSeccion}" Margin="0,14,0,8" />
+                                <Border Style="{StaticResource CajaTexto}">
+                                    <TextBlock Text="{Binding Descripcion}" TextWrapping="Wrap" LineHeight="21" />
+                                </Border>
+
+                                <!-- Horario y lugar -->
+                                <TextBlock Text="Horario y lugar" Style="{StaticResource TituloSeccion}" />
+                                <WrapPanel>
+                                    <Border Style="{StaticResource CajaInfo}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding HorasTexto}" FontSize="17" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding DiasTexto}" FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource CajaInfo}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Area}" FontSize="17" FontWeight="SemiBold" />
+                                            <TextBlock Text="Área del camping" FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource CajaInfo}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DuracionTexto}" FontSize="17" FontWeight="SemiBold" />
+                                            <TextBlock Text="Duración" FontSize="12" Foreground="{StaticResource BrushTextoSecundario}" />
+                                        </StackPanel>
+                                    </Border>
+                                </WrapPanel>
+                                <TextBlock Text="{Binding PeriodoTexto}" Foreground="{StaticResource BrushTextoSecundario}" />
+                                <TextBlock Text="{Binding ProximaSesionTexto}" Foreground="{StaticResource BrushPrimarioOscuro}"
+                                           FontWeight="SemiBold" Margin="0,2,0,0" />
+
+                                <!-- Plazas -->
+                                <TextBlock Text="Plazas" Style="{StaticResource TituloSeccion}" />
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding PlazasTexto}" FontWeight="SemiBold" Margin="12,0,0,0" />
+                                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PlantillaPlazas}"
+                                                    Focusable="False" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding CupoTexto}" Foreground="{StaticResource BrushTextoSecundario}" Margin="0,6,0,0" />
+                                <Border x:Name="PanelAvisoPlazas" CornerRadius="6" Padding="12,8" Margin="0,8,0,0">
+                                    <DockPanel>
+                                        <TextBlock x:Name="IcoAvisoPlazas" Style="{StaticResource Icono}" DockPanel.Dock="Left"
+                                                   Margin="0,2,8,0" VerticalAlignment="Top" />
+                                        <TextBlock x:Name="TxtAvisoPlazas" Text="{Binding AvisoPlazas}" TextWrapping="Wrap" />
+                                    </DockPanel>
+                                </Border>
+
+                                <!-- Monitores -->
+                                <TextBlock Text="Monitores" Style="{StaticResource TituloSeccion}" />
+                                <Border x:Name="PanelSinMonitor" Background="#FFF4D6" CornerRadius="6" Padding="12,8"
+                                        Visibility="{Binding SinMonitor, Converter={StaticResource BoolAVisibilidad}}">
+                                    <DockPanel>
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE7BA;" DockPanel.Dock="Left" Foreground="#8A5A00"
+                                                   Margin="0,2,8,0" VerticalAlignment="Top" />
+                                        <TextBlock Text="Esta actividad no tiene ningún monitor asignado. Pulsa «Editar» para asignarle uno."
+                                                   TextWrapping="Wrap" Foreground="#8A5A00" />
+                                    </DockPanel>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Monitores}" Focusable="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Click="Monitor_Click" Margin="0,0,10,10" Cursor="Hand"
+                                                    ToolTip="Ver la ficha del monitor">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border x:Name="Borde" Background="#F6F8F4" CornerRadius="30" Padding="4,4,16,4"
+                                                                BorderThickness="1.5" BorderBrush="Transparent">
+                                                            <ContentPresenter />
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter TargetName="Borde" Property="BorderBrush" Value="{StaticResource BrushPrimario}" />
+                                                            </Trigger>
+                                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                <Setter TargetName="Borde" Property="BorderBrush" Value="{StaticResource BrushPrimarioOscuro}" />
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <ctl:Avatar Width="40" Height="40" GrosorAro="2"
+                                                                Imagen="{Binding Foto}" TextoIniciales="{Binding Iniciales}" />
+                                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding NombreCompleto}" FontWeight="SemiBold" />
+                                                        <TextBlock FontSize="12" Foreground="{StaticResource BrushTextoSecundario}">
+                                                            <Run Text="{Binding Puesto, Mode=OneWay}" /> · <Run Text="{Binding Telefonos, Mode=OneWay}" />
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Materiales -->
+                                <TextBlock Text="Materiales y equipamiento necesarios" Style="{StaticResource TituloSeccion}" Margin="0,10,0,8" />
+                                <TextBlock Text="{Binding Materiales}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ctl:AvisoDeshacer x:Name="Aviso" Grid.Row="1" Margin="0,0,0,84" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,44 @@
+<Window x:Class="GestionCamping.Vistas.RecuperarContrasenaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Recuperar contraseña"
+        Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Style="{StaticResource EstiloVentana}"
+        FocusManager.FocusedElement="{Binding ElementName=TxtIdentificador}">
+    <StackPanel Margin="28,24">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Style="{StaticResource Icono}" Text="&#xE8D7;" FontSize="20"
+                       Foreground="{StaticResource BrushPrimario}" Margin="0,0,10,0" />
+            <TextBlock Text="¿Has olvidado tu contraseña?" Style="{StaticResource Titulo}" FontSize="18" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource Subtitulo}" Margin="0,0,0,18"
+                   Text="Escribe tu usuario o tu correo electrónico y te enviaremos las instrucciones para crear una nueva contraseña." />
+
+        <Label Style="{StaticResource EtiquetaCampo}" Content="_Usuario o correo electrónico"
+               Target="{Binding ElementName=TxtIdentificador}" />
+        <TextBox x:Name="TxtIdentificador" Style="{StaticResource CampoTexto}" MaxLength="80"
+                 TextChanged="TxtIdentificador_TextChanged"
+                 ToolTip="Por ejemplo: pcabrera o pcabrera@campinglospinos.es" />
+
+        <!-- Resultado (error o confirmación) -->
+        <Border x:Name="PanelResultado" Margin="0,14,0,0" Padding="12,10" CornerRadius="6"
+                BorderThickness="1" Visibility="Collapsed">
+            <DockPanel>
+                <TextBlock x:Name="IcoResultado" DockPanel.Dock="Left" Style="{StaticResource Icono}"
+                           FontSize="16" VerticalAlignment="Top" Margin="0,1,10,0" />
+                <TextBlock x:Name="TxtResultado" TextWrapping="Wrap" />
+            </DockPanel>
+        </Border>
+
+        <!-- Botones de acción siempre en la misma zona (abajo a la derecha) -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <Button x:Name="BtnCancelar" Style="{StaticResource BotonSecundario}" Content="Cancelar"
+                    IsCancel="True" MinWidth="100" Margin="0,0,10,0"
+                    ToolTip="Volver al inicio de sesión (Esc)" />
+            <Button x:Name="BtnEnviar" Style="{StaticResource BotonPrimario}" Content="Enviar instrucciones"
+                    IsDefault="True" Click="BtnEnviar_Click"
+                    ToolTip="Enviar un correo con las instrucciones (Intro)" />
+        </StackPanel>
+    </StackPanel>
+</Window>
