@@ -290,7 +290,7 @@ public partial class AlojamientoWindow : Window
     {
         valor = null;
         if (string.IsNullOrWhiteSpace(texto)) return true;
-        var normalizado = texto.Trim().Replace("€", "").Replace("m²", "").Replace('.', ',').Trim();
+        var normalizado = Validacion.NormalizarNumero(texto.Replace("€", "").Replace("m²", ""));
         if (decimal.TryParse(normalizado, NumberStyles.Number, Es, out var v) && v >= 0 && v <= 9999)
         {
             valor = v;

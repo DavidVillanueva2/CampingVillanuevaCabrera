@@ -51,7 +51,7 @@ public static class ServicioAlojamientos
     /// <summary>Reservas confirmadas que aún no han terminado (impiden eliminar el alojamiento).</summary>
     public static List<Reserva> ReservasPendientes(Alojamiento alojamiento) =>
         ReservasActivasDe(alojamiento, null)
-            .Where(r => r.Salida.Date > DateTime.Today)
+            .Where(r => r.Salida.Date >= DateTime.Today)
             .OrderBy(r => r.Entrada)
             .ToList();
 

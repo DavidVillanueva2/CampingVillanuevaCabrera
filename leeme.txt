@@ -5,7 +5,7 @@ Integrantes del grupo:
   - Pablo Cabrera Haro
   - David Villanueva Fiz
 
-Requisitos: Windows 10/11 y .NET 10 (Desktop Runtime). Abrir GestionCamping.sln con Visual Studio 2026.
+Requisitos: Windows 10/11 y .NET 10 (Desktop Runtime). Abrir GestionCamping.slnx con Visual Studio 2026.
 
 Datos de autenticación para probar la aplicación (el usuario y la contraseña distinguen
 mayúsculas y minúsculas: escríbelos tal cual, todo en minúsculas):
@@ -14,7 +14,8 @@ mayúsculas y minúsculas: escríbelos tal cual, todo en minúsculas):
   Usuario: admin        Contraseña: ipo1       (usuario sin foto de perfil)
 
 Los datos de prueba están en GestionCamping/Datos/usuarios.xml.
-Las fotos de perfil se colocan en GestionCamping/Recursos/Fotos (pcabrera.png, dvillanueva.png).
+Las fotos de perfil van en GestionCamping/Recursos/Fotos (pcabrera.png, dvillanueva.png).
+Si falta la foto de un usuario se muestran sus iniciales.
 
 Datos de alojamientos: GestionCamping/Datos/alojamientos.xml (7 parcelas y 5 bungalows).
 Fotos de alojamientos: GestionCamping/Recursos/Alojamientos (nombres indicados en <foto> del XML,
@@ -22,7 +23,7 @@ p. ej. b01-1.jpg). Si una foto no existe se muestra una ilustración.
 Las reservas de prueba se generan respecto a la fecha actual para que siempre haya ocupación.
 
 Monitores, actividades y reseñas de prueba: se crean en código al arrancar
-(GestionCamping/Servicios/ServicioActividades.cs): 4 monitores, 7 actividades y 11 reseñas.
+(GestionCamping/Servicios/ServicioActividades.cs): 4 monitores, 11 actividades y 11 reseñas.
 Las fotos de monitores y reseñas se adjuntan desde el disco con «Adjuntar foto» / «Añadir foto».
 
 No hay persistencia: todos los cambios (reservas, altas, bajas...) se pierden al cerrar la aplicación.

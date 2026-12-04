@@ -21,4 +21,17 @@ public static partial class Validacion
     /// <summary>Nombre con al menos dos letras.</summary>
     public static bool EsNombre(string? texto) =>
         !string.IsNullOrWhiteSpace(texto) && texto.Trim().Count(char.IsLetter) >= 2;
+
+    /// <summary>
+    /// Deja un número escrito por el usuario en formato español (coma decimal) antes de leerlo.
+    /// El punto se toma como separador de miles si lleva 3 cifras detrás ("1.000"),
+    /// y como coma decimal en otro caso ("22.50" → "22,50").
+    /// </summary>
+    public static string NormalizarNumero(string texto)
+    {
+        var limpio = texto.Trim();
+        if (limpio.Contains(',') || !limpio.Contains('.')) return limpio;
+        int cifrasTrasPunto = limpio.Length - limpio.LastIndexOf('.') - 1;
+        return cifrasTrasPunto == 3 ? limpio : limpio.Replace('.', ',');
+    }
 }

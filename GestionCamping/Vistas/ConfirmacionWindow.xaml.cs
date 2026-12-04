@@ -12,6 +12,7 @@ public partial class ConfirmacionWindow : Window
     private ConfirmacionWindow()
     {
         InitializeComponent();
+        AjustePantalla.Ajustar(this);
     }
 
     /// <param name="destructiva">Si es true, el botón de confirmar se muestra en rojo.</param>

@@ -280,7 +280,7 @@ public partial class ActividadWindow : Window
     {
         precio = null;
         if (string.IsNullOrWhiteSpace(texto)) return true;
-        var normalizado = texto.Trim().Replace("€", "").Replace('.', ',').Trim();
+        var normalizado = Validacion.NormalizarNumero(texto.Replace("€", ""));
         if (decimal.TryParse(normalizado, NumberStyles.Number, Es, out var valor) && valor >= 0 && valor <= 9999)
         {
             precio = valor;

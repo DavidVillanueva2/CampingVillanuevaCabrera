@@ -169,6 +169,15 @@ public partial class ReservasView : UserControl, ISeccion
 
     private void Editar(FilaReserva fila)
     {
+        if (ServicioAlojamientos.BuscarAlojamiento(fila.Reserva.CodigoAlojamiento) is null)
+        {
+            // El alojamiento se eliminó después de hacer la reserva
+            ConfirmacionWindow.Informar(Window.GetWindow(this), "Editar reserva",
+                "No se puede editar la reserva",
+                $"El alojamiento {fila.Reserva.CodigoAlojamiento} ya no existe: se eliminó después de hacer la reserva.",
+                "Cancela la reserva y crea una nueva desde «Buscar alojamiento y reservar».");
+            return;
+        }
         var ventana = new ReservaWindow(fila.Reserva) { Owner = Window.GetWindow(this) };
         if (ventana.ShowDialog() == true)
         {

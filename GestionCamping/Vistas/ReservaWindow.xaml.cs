@@ -396,8 +396,9 @@ public partial class ReservaWindow : Window
             .GroupBy(Tarifas.TemporadaDe)
             .Select(g => new
             {
-                Concepto = $"{g.Count()} {(g.Count() == 1 ? "noche" : "noches")} × {_alojamiento.PrecioPara(g.Key):#,0} € ({Tarifas.Nombre(g.Key).ToLower(Es)})",
-                Importe = (g.Count() * _alojamiento.PrecioPara(g.Key)).ToString("#,0 €", Es)
+                Concepto = $"{g.Count()} {(g.Count() == 1 ? "noche" : "noches")} × {_alojamiento.PrecioPara(g.Key).ToString("#,0.##", Es)} € ({Tarifas.Nombre(g.Key).ToLower(Es)})",
+                // Mismo formato que el total para que la suma cuadre con decimales (22,50 €)
+                Importe = (g.Count() * _alojamiento.PrecioPara(g.Key)).ToString("#,0.## €", Es)
             }).ToList();
         ListaDesglose.ItemsSource = desglose;
 

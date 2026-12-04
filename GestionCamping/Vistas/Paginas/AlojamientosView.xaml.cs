@@ -510,6 +510,14 @@ public partial class AlojamientosView : UserControl, ISeccion
         Seleccionar(nuevo.Codigo);
         Aviso.Mostrar($"«{nuevo.Nombre}» ({nuevo.Codigo}) dado de alta.", () =>
         {
+            // Si mientras tanto se ha reservado, deshacer el alta dejaría reservas sin alojamiento
+            if (ServicioAlojamientos.ReservasPendientes(nuevo).Count > 0)
+            {
+                ConfirmacionWindow.Informar(Window.GetWindow(this), "Deshacer alta",
+                    $"No se puede deshacer el alta de «{nuevo.Nombre}»",
+                    "Ya tiene reservas. Cancélalas antes si quieres eliminar el alojamiento.");
+                return;
+            }
             ServicioAlojamientos.EliminarAlojamiento(nuevo);
             RellenarCategorias();
             Actualizar();
