@@ -198,7 +198,7 @@
                                                     HorizontalAlignment="Left" HorizontalContentAlignment="Left"
                                                     ToolTip="Ver la ficha de la actividad">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Style="{StaticResource Icono}" Text="&#xE7C1;" Margin="0,2,10,0"
+                                                    <TextBlock Style="{StaticResource IconoActividad}" Text="&#x1F3C3;" Margin="0,2,10,0"
                                                                VerticalAlignment="Top" />
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" />

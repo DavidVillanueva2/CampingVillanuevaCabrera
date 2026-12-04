@@ -115,7 +115,7 @@
                 <RadioButton x:Name="NavMonitores" Style="{StaticResource ElementoNavegacion}" Tag="&#xE716;"
                              Content="Monitores" Checked="Navegacion_Checked" CommandParameter="Monitores"
                              ToolTip="Guías y monitores de temporada (Ctrl+4)" />
-                <RadioButton x:Name="NavActividades" Style="{StaticResource ElementoNavegacion}" Tag="&#xE7C1;"
+                <RadioButton x:Name="NavActividades" Style="{StaticResource ElementoNavegacion}" Tag="&#x1F3C3;"
                              Content="Actividades" Checked="Navegacion_Checked" CommandParameter="Actividades"
                              ToolTip="Actividades de verano (Ctrl+5)" />
             </StackPanel>

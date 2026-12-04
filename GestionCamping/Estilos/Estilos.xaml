@@ -30,6 +30,8 @@
 
     <!-- Fuente de iconos del sistema (Windows 10/11) -->
     <FontFamily x:Key="FuenteIconos">Segoe MDL2 Assets</FontFamily>
+    <!-- MDL2 no tiene una persona corriendo: el icono de Actividades sale de Segoe UI Symbol -->
+    <FontFamily x:Key="FuenteIconoActividad">Segoe UI Symbol</FontFamily>
 
     <!-- ===== Ventanas ===== -->
     <Style x:Key="EstiloVentana" TargetType="Window">
@@ -70,6 +72,14 @@
         <Setter Property="FontFamily" Value="{StaticResource FuenteIconos}" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Icono de Actividades (persona corriendo, &#x1F3C3;) -->
+    <Style x:Key="IconoActividad" TargetType="TextBlock" BasedOn="{StaticResource Icono}">
+        <Setter Property="FontFamily" Value="{StaticResource FuenteIconoActividad}" />
+        <!-- Segoe UI Symbol tiene más interlineado que MDL2: se ajusta al tamaño del icono -->
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+        <Setter Property="LineHeight" Value="{Binding FontSize, RelativeSource={RelativeSource Self}}" />
     </Style>
 
     <Style x:Key="EtiquetaCampo" TargetType="Label">
@@ -308,13 +318,19 @@
                                     HorizontalAlignment="Left" Background="{StaticResource BrushPrimario}"
                                     Visibility="Collapsed" />
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Icono}" FontSize="16" Margin="0,0,12,0"
+                                <TextBlock x:Name="IconoNav" Style="{StaticResource Icono}" FontSize="16" Margin="0,0,12,0"
                                            Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                                 <ContentPresenter VerticalAlignment="Center" />
                             </StackPanel>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <!-- El icono de Actividades no está en MDL2 -->
+                        <Trigger Property="Tag" Value="&#x1F3C3;">
+                            <Setter TargetName="IconoNav" Property="FontFamily" Value="{StaticResource FuenteIconoActividad}" />
+                            <Setter TargetName="IconoNav" Property="LineStackingStrategy" Value="BlockLineHeight" />
+                            <Setter TargetName="IconoNav" Property="LineHeight" Value="16" />
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Fondo" Property="Background" Value="#EEF3EC" />
                         </Trigger>

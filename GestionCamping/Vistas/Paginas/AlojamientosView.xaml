@@ -398,7 +398,7 @@
                                     <Button x:Name="BtnEventos" Click="BtnEventos_Click"
                                             ToolTip="Actividades y eventos del camping durante la estancia (o los próximos 7 días si no hay fechas)">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Style="{StaticResource Icono}" Text="&#xE7C1;" Margin="0,0,8,0" />
+                                            <TextBlock Style="{StaticResource IconoActividad}" Text="&#x1F3C3;" Margin="0,0,8,0" />
                                             <TextBlock Text="Eventos cercanos" />
                                         </StackPanel>
                                     </Button>

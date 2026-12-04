@@ -129,7 +129,7 @@
                                  AutomationProperties.Name="Lista de actividades" />
                         <StackPanel x:Name="PanelVacio" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20"
                                     Visibility="Collapsed">
-                            <TextBlock Style="{StaticResource Icono}" Text="&#xE7C1;" FontSize="36" HorizontalAlignment="Center"
+                            <TextBlock Style="{StaticResource IconoActividad}" Text="&#x1F3C3;" FontSize="36" HorizontalAlignment="Center"
                                        Foreground="{StaticResource BrushBorde}" />
                             <TextBlock x:Name="TxtVacio" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4"
                                        TextWrapping="Wrap" TextAlignment="Center" />

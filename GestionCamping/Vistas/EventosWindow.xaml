@@ -79,7 +79,7 @@
             </ScrollViewer>
 
             <StackPanel x:Name="PanelVacio" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40" Visibility="Collapsed">
-                <TextBlock Style="{StaticResource Icono}" Text="&#xE7C1;" FontSize="40" HorizontalAlignment="Center"
+                <TextBlock Style="{StaticResource IconoActividad}" Text="&#x1F3C3;" FontSize="40" HorizontalAlignment="Center"
                            Foreground="{StaticResource BrushBorde}" />
                 <TextBlock Text="No hay actividades programadas en estas fechas" FontWeight="SemiBold"
                            HorizontalAlignment="Center" Margin="0,12,0,4" />
